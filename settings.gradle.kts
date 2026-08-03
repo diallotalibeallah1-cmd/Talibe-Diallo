@@ -22,6 +22,6 @@ dependencyResolutionManagement {
   }
 }
 
-rootProject.name = "L'Heure Ivoirienne"
+rootProject.name = "SmartStudy CI"
 
 include(":app")

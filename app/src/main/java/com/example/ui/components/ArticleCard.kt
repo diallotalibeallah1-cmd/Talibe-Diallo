@@ -53,25 +53,25 @@ fun ArticleCard(
             .fillMaxWidth()
             .clickable { onClick() }
             .testTag("article_card_${article.id}"),
-        shape = RoundedCornerShape(16.dp),
+        shape = RoundedCornerShape(20.dp),
         colors = CardDefaults.cardColors(
             containerColor = MaterialTheme.colorScheme.surface
         ),
-        elevation = CardDefaults.cardElevation(defaultElevation = 2.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 3.dp)
     ) {
         Column(modifier = Modifier.fillMaxWidth()) {
             article.drawableRes?.let { drawableId ->
                 Box(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .height(160.dp)
+                        .height(140.dp)
                 ) {
                     Image(
                         painter = painterResource(id = drawableId),
                         contentDescription = article.title,
                         modifier = Modifier
                             .fillMaxWidth()
-                            .height(160.dp),
+                            .height(140.dp),
                         contentScale = ContentScale.Crop
                     )
                     // Category Badge on top of image
@@ -79,7 +79,7 @@ fun ArticleCard(
                         modifier = Modifier
                             .padding(12.dp)
                             .align(Alignment.TopStart),
-                        shape = RoundedCornerShape(8.dp),
+                        shape = RoundedCornerShape(10.dp),
                         colors = CardDefaults.cardColors(
                             containerColor = when (article.category) {
                                 "Économie" -> IvoirienOrange
@@ -91,7 +91,7 @@ fun ArticleCard(
                     ) {
                         Text(
                             text = article.category,
-                            modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                            modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                             style = MaterialTheme.typography.labelMedium.copy(fontWeight = FontWeight.Bold),
                             color = Color.White
                         )
@@ -102,14 +102,14 @@ fun ArticleCard(
                             modifier = Modifier
                                 .padding(12.dp)
                                 .align(Alignment.TopEnd),
-                            shape = RoundedCornerShape(8.dp),
+                            shape = RoundedCornerShape(10.dp),
                             colors = CardDefaults.cardColors(
                                 containerColor = Color(0xFFD32F2F)
                             )
                         ) {
                             Text(
                                 text = "🔥 En Tendance",
-                                modifier = Modifier.padding(horizontal = 8.dp, vertical = 4.dp),
+                                modifier = Modifier.padding(horizontal = 10.dp, vertical = 4.dp),
                                 style = MaterialTheme.typography.labelSmall.copy(fontWeight = FontWeight.Bold),
                                 color = Color.White
                             )
@@ -138,7 +138,8 @@ fun ArticleCard(
                     text = article.title,
                     style = MaterialTheme.typography.titleMedium.copy(
                         fontWeight = FontWeight.Bold,
-                        fontSize = 16.sp
+                        fontSize = 17.sp,
+                        lineHeight = 22.sp
                     ),
                     color = MaterialTheme.colorScheme.onSurface,
                     maxLines = 2,
@@ -163,17 +164,14 @@ fun ArticleCard(
                     verticalAlignment = Alignment.CenterVertically
                 ) {
                     Row(verticalAlignment = Alignment.CenterVertically) {
-                        Icon(
-                            imageVector = Icons.Default.Schedule,
-                            contentDescription = "Time",
-                            modifier = Modifier.size(14.dp),
-                            tint = MaterialTheme.colorScheme.onSurfaceVariant
-                        )
+                        Text(text = article.sourceIconEmoji, fontSize = 14.sp)
                         Spacer(modifier = Modifier.width(4.dp))
                         Text(
-                            text = "${article.source} • ${article.timeAgo}",
+                            text = "${article.source} • ${article.timeAgo} • ${article.readTimeMinutes} min de lecture",
                             style = MaterialTheme.typography.labelSmall,
-                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                            maxLines = 1,
+                            overflow = TextOverflow.Ellipsis
                         )
                     }
 

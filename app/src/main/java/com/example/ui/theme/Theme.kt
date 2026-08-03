@@ -12,13 +12,13 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 
 private val DarkColorScheme = darkColorScheme(
-    primary = IvoirienOrange,
+    primary = IvoirienGreen,
     onPrimary = Color.White,
-    primaryContainer = IvoirienOrangeDark,
+    primaryContainer = IvoirienGreenDark,
     onPrimaryContainer = Color.White,
-    secondary = IvoirienGreen,
+    secondary = IvoirienOrange,
     onSecondary = Color.White,
-    secondaryContainer = IvoirienGreenDark,
+    secondaryContainer = IvoirienOrangeDark,
     onSecondaryContainer = Color.White,
     tertiary = IvoirienGold,
     background = DarkBackground,
@@ -26,30 +26,41 @@ private val DarkColorScheme = darkColorScheme(
     surface = DarkSurface,
     onSurface = TextPrimaryDark,
     surfaceVariant = DarkSurfaceVariant,
-    onSurfaceVariant = TextSecondaryDark
+    onSurfaceVariant = TextSecondaryDark,
+    outline = DarkCardBorder
 )
 
 private val LightColorScheme = lightColorScheme(
-    primary = IvoirienOrange,
+    primary = IvoirienGreen,
     onPrimary = Color.White,
-    primaryContainer = Color(0xFFFFECE0),
-    onPrimaryContainer = IvoirienOrangeDark,
-    secondary = IvoirienGreen,
+    primaryContainer = IvoirienGreenLight,
+    onPrimaryContainer = IvoirienGreenDark,
+    secondary = IvoirienOrange,
     onSecondary = Color.White,
-    secondaryContainer = Color(0xFFE0F4E8),
-    onSecondaryContainer = IvoirienGreenDark,
+    secondaryContainer = IvoirienOrangeLight,
+    onSecondaryContainer = IvoirienOrangeDark,
     tertiary = IvoirienGold,
     background = LightBackground,
-    onBackground = TextPrimaryLight,
+    onBackground = TextPrimary,
     surface = LightSurface,
-    onSurface = TextPrimaryLight,
+    onSurface = TextPrimary,
     surfaceVariant = LightSurfaceVariant,
-    onSurfaceVariant = TextSecondaryLight
+    onSurfaceVariant = TextSecondary,
+    outline = LightCardBorder
 )
 
 @Composable
+fun SmartStudyTheme(
+    darkTheme: Boolean = false, // Default to luminous clear modern theme (#F8FAF9 light theme)
+    dynamicColor: Boolean = false,
+    content: @Composable () -> Unit
+) {
+    LHeureIvoirienneTheme(darkTheme = darkTheme, dynamicColor = dynamicColor, content = content)
+}
+
+@Composable
 fun LHeureIvoirienneTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = false, // Light theme is primary, dark theme disabled by default
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {
@@ -71,7 +82,7 @@ fun LHeureIvoirienneTheme(
 
 @Composable
 fun MyApplicationTheme(
-    darkTheme: Boolean = isSystemInDarkTheme(),
+    darkTheme: Boolean = false,
     dynamicColor: Boolean = false,
     content: @Composable () -> Unit
 ) {

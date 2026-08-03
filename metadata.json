@@ -1,6 +1,6 @@
 {
-  "name": "L'Heure Ivoirienne",
-  "description": "L'actualité, la culture, le direct d'Abidjan, la météo et les radios de Côte d'Ivoire.",
+  "name": "SmartStudy CI",
+  "description": "Assistant de révision scolaire IA et préparation aux examens (CEPE, BEPC, BAC) en Côte d'Ivoire.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }
